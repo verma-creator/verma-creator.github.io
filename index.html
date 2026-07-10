@@ -1,6 +1,762 @@
-<html>
-  <body>
-<h1> hello from github pages</h1>
-    
-  </body>
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Ritik Verma — Software Engineer</title>
+<meta name="description" content="Portfolio of Ritik Verma, Software Engineer.">
+
+<!-- Fonts -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,300;9..144,400;9..144,500;9..144,600;9..144,700&family=Space+Grotesk:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+
+<style>
+  :root{
+    --paper:      #F5F6F0;
+    --paper-line: #DAD7CA;
+    --ink:        #1B2430;
+    --ink-soft:   #545E6B;
+    --signal:     #C8443B;
+    --pine:       #3E6259;
+    --paper-raise:#EDEEE5;
+  }
+
+  *{ box-sizing:border-box; }
+  html{ scroll-behavior:smooth; }
+  @media (prefers-reduced-motion: reduce){
+    html{ scroll-behavior:auto; }
+    *{ animation-duration:0.01ms !important; animation-iteration-count:1 !important; transition-duration:0.01ms !important; scroll-behavior:auto !important; }
+  }
+
+  body{
+    margin:0;
+    background-color:var(--paper);
+    color:var(--ink);
+    font-family:'Space Grotesk', sans-serif;
+    background-image:
+      linear-gradient(var(--paper-line) 1px, transparent 1px),
+      linear-gradient(90deg, var(--paper-line) 1px, transparent 1px);
+    background-size: 42px 42px;
+    background-position: -1px -1px;
+  }
+
+  .font-display{ font-family:'Fraunces', serif; }
+  .font-mono{ font-family:'IBM Plex Mono', monospace; }
+
+  ::selection{ background: var(--signal); color: var(--paper); }
+
+  a{ color:inherit; }
+
+  :focus-visible{
+    outline: 2px solid var(--signal);
+    outline-offset: 3px;
+  }
+
+  .container{
+    max-width: 1180px;
+    margin: 0 auto;
+    padding: 0 24px;
+  }
+
+  /* ---------- Header ---------- */
+  header{
+    position: sticky;
+    top:0;
+    z-index: 50;
+    background: rgba(245,246,240,0.86);
+    backdrop-filter: blur(8px);
+    border-bottom: 1px solid var(--paper-line);
+  }
+  .nav-link{
+    font-family:'IBM Plex Mono', monospace;
+    font-size: 12.5px;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: var(--ink-soft);
+    text-decoration:none;
+    position:relative;
+    padding: 4px 0;
+  }
+  .nav-link::after{
+    content:"";
+    position:absolute;
+    left:0; bottom:0;
+    width:0; height:1px;
+    background: var(--signal);
+    transition: width .25s ease;
+  }
+  .nav-link:hover{ color:var(--ink); }
+  .nav-link:hover::after{ width:100%; }
+  .nav-link.active{ color:var(--ink); }
+  .nav-link.active::after{ width:100%; }
+
+  /* mobile menu */
+  #mobileMenu{
+    position: fixed;
+    inset: 0;
+    background: var(--paper);
+    z-index: 60;
+    display:flex;
+    flex-direction:column;
+    transform: translateY(-100%);
+    transition: transform .4s cubic-bezier(.65,0,.35,1);
+  }
+  #mobileMenu.open{ transform: translateY(0); }
+
+  /* ---------- Crosshair frame ---------- */
+  .spec-frame{
+    position: relative;
+    border: 1px solid var(--ink);
+    background: var(--paper-raise);
+  }
+  .spec-frame::before,
+  .spec-frame::after,
+  .spec-frame .tick-br,
+  .spec-frame .tick-bl{
+    content:"";
+    position:absolute;
+    width: 14px; height: 14px;
+    border-color: var(--signal);
+  }
+  .spec-frame::before{ top:-1px; left:-1px; border-top:2px solid var(--signal); border-left:2px solid var(--signal); }
+  .spec-frame::after{ top:-1px; right:-1px; border-top:2px solid var(--signal); border-right:2px solid var(--signal); }
+  .spec-frame .tick-bl{ bottom:-1px; left:-1px; border-bottom:2px solid var(--signal); border-left:2px solid var(--signal); }
+  .spec-frame .tick-br{ bottom:-1px; right:-1px; border-bottom:2px solid var(--signal); border-right:2px solid var(--signal); }
+
+  /* ---------- Section labels ---------- */
+  .eyebrow{
+    font-family:'IBM Plex Mono', monospace;
+    font-size: 12.5px;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--signal);
+  }
+
+  .rule{
+    border: none;
+    border-top: 1px solid var(--paper-line);
+  }
+
+  /* ---------- Marquee ---------- */
+  .marquee-track{
+    display:flex;
+    width: max-content;
+    animation: scroll-left 32s linear infinite;
+  }
+  @keyframes scroll-left{
+    from{ transform: translateX(0); }
+    to{ transform: translateX(-50%); }
+  }
+  .marquee-item{
+    font-family:'IBM Plex Mono', monospace;
+    font-size: 14px;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    padding: 0 28px;
+    white-space: nowrap;
+    color: var(--ink-soft);
+  }
+  .marquee-item span{ color: var(--signal); padding-right:28px; }
+
+  /* ---------- Reveal on scroll ---------- */
+  .reveal{
+    opacity: 0;
+    transform: translateY(18px);
+    transition: opacity .7s ease, transform .7s ease;
+  }
+  .reveal.in{
+    opacity: 1;
+    transform: translateY(0);
+  }
+
+  /* ---------- Buttons ---------- */
+  .btn-primary{
+    font-family:'IBM Plex Mono', monospace;
+    font-size: 13px;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    background: var(--ink);
+    color: var(--paper);
+    padding: 13px 26px;
+    display:inline-flex;
+    align-items:center;
+    gap:10px;
+    text-decoration:none;
+    transition: background .25s ease, transform .25s ease;
+    border: 1px solid var(--ink);
+  }
+  .btn-primary:hover{ background: var(--signal); border-color: var(--signal); transform: translate(-2px,-2px); }
+
+  .btn-ghost{
+    font-family:'IBM Plex Mono', monospace;
+    font-size: 13px;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: var(--ink);
+    padding: 13px 26px;
+    display:inline-flex;
+    align-items:center;
+    gap:10px;
+    text-decoration:none;
+    border: 1px solid var(--ink);
+    transition: background .25s ease, transform .25s ease;
+  }
+  .btn-ghost:hover{ background: var(--paper-raise); transform: translate(-2px,-2px); }
+
+  /* ---------- Status dot ---------- */
+  .status-dot{
+    width:8px; height:8px;
+    border-radius:50%;
+    background: var(--pine);
+    display:inline-block;
+    box-shadow: 0 0 0 0 rgba(62,98,89,.5);
+    animation: pulse 2.2s infinite;
+  }
+  @keyframes pulse{
+    0%{ box-shadow: 0 0 0 0 rgba(62,98,89,.45); }
+    70%{ box-shadow: 0 0 0 8px rgba(62,98,89,0); }
+    100%{ box-shadow: 0 0 0 0 rgba(62,98,89,0); }
+  }
+
+  /* ---------- Project rows ---------- */
+  .project-row{
+    display:grid;
+    grid-template-columns: 60px 1fr auto;
+    align-items:center;
+    gap: 24px;
+    padding: 28px 0;
+    border-top: 1px solid var(--paper-line);
+    text-decoration:none;
+    color: var(--ink);
+    position:relative;
+    transition: padding-left .3s ease;
+  }
+  .project-row:last-child{ border-bottom: 1px solid var(--paper-line); }
+  .project-row:hover{ padding-left: 12px; }
+  .project-row:hover .proj-title{ color: var(--signal); }
+  .project-row:hover .proj-arrow{ transform: translateX(6px); opacity:1; }
+  .proj-title{ transition: color .25s ease; }
+  .proj-arrow{ transition: transform .3s ease, opacity .3s ease; opacity:.4; }
+
+  /* ---------- Timeline ---------- */
+  .timeline-item{
+    position: relative;
+    padding-left: 28px;
+    border-left: 1px solid var(--paper-line);
+    padding-bottom: 44px;
+  }
+  .timeline-item:last-child{ padding-bottom: 4px; }
+  .timeline-item::before{
+    content:"";
+    position:absolute;
+    left: -5px; top: 4px;
+    width: 9px; height: 9px;
+    background: var(--paper);
+    border: 2px solid var(--signal);
+    border-radius: 50%;
+  }
+
+  /* ---------- Form ---------- */
+  .field{
+    width:100%;
+    background: transparent;
+    border: none;
+    border-bottom: 1px solid var(--ink-soft);
+    padding: 12px 4px;
+    font-family:'Space Grotesk', sans-serif;
+    font-size: 16px;
+    color: var(--ink);
+    transition: border-color .25s ease;
+  }
+  .field:focus{ border-color: var(--signal); outline:none; }
+  .field::placeholder{ color: #8b93a0; }
+
+  /* ---------- Skill card ---------- */
+  .skill-card{
+    border: 1px solid var(--paper-line);
+    background: var(--paper-raise);
+    padding: 22px;
+    transition: border-color .25s ease, transform .25s ease;
+  }
+  .skill-card:hover{ border-color: var(--signal); transform: translateY(-4px); }
+  .tag{
+    font-family:'IBM Plex Mono', monospace;
+    font-size: 12px;
+    letter-spacing:.03em;
+    border: 1px solid var(--paper-line);
+    padding: 4px 10px;
+    color: var(--ink-soft);
+    background: var(--paper);
+  }
+
+  .leader-row{
+    display:flex;
+    justify-content: space-between;
+    align-items:baseline;
+    padding: 10px 0;
+    border-bottom: 1px dotted var(--paper-line);
+    font-family:'IBM Plex Mono', monospace;
+    font-size: 13px;
+  }
+
+  .cursor-dot-link{
+    text-decoration: underline;
+    text-decoration-color: var(--paper-line);
+    text-underline-offset: 4px;
+    transition: text-decoration-color .25s ease;
+  }
+  .cursor-dot-link:hover{ text-decoration-color: var(--signal); }
+
+  #backToTop{
+    position: fixed;
+    right: 22px;
+    bottom: 22px;
+    width: 44px;
+    height: 44px;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    background: var(--ink);
+    color: var(--paper);
+    border: 1px solid var(--ink);
+    opacity: 0;
+    pointer-events:none;
+    transition: opacity .3s ease, transform .3s ease;
+    z-index: 40;
+    cursor:pointer;
+  }
+  #backToTop.show{ opacity: 1; pointer-events:auto; }
+  #backToTop:hover{ background: var(--signal); border-color:var(--signal); }
+</style>
+</head>
+<body>
+
+<!-- ============ HEADER ============ -->
+<header>
+  <div class="container flex items-center justify-between" style="height:74px;">
+    <a href="#top" class="font-mono font-semibold" style="font-size:15px; letter-spacing:.05em;">
+      RV<span style="color:var(--signal)">/</span>01
+    </a>
+
+    <nav class="hidden md:flex items-center" style="gap:34px;">
+      <a href="#about" class="nav-link">Profile</a>
+      <a href="#stack" class="nav-link">Stack</a>
+      <a href="#projects" class="nav-link">Projects</a>
+      <a href="#timeline" class="nav-link">Timeline</a>
+      <a href="#contact" class="nav-link">Contact</a>
+    </nav>
+
+    <a href="#contact" class="hidden md:inline-flex btn-ghost" style="padding:9px 18px;">Get in touch</a>
+
+    <button id="menuBtn" aria-label="Open menu" aria-expanded="false" class="md:hidden font-mono" style="background:none;border:1px solid var(--ink);width:40px;height:40px;">
+      <span aria-hidden="true">≡</span>
+    </button>
+  </div>
+</header>
+
+<!-- ============ MOBILE MENU ============ -->
+<div id="mobileMenu">
+  <div class="container flex items-center justify-between" style="height:74px;">
+    <span class="font-mono font-semibold" style="font-size:15px;">RV<span style="color:var(--signal)">/</span>01</span>
+    <button id="closeMenuBtn" aria-label="Close menu" class="font-mono" style="background:none;border:1px solid var(--ink);width:40px;height:40px;">✕</button>
+  </div>
+  <div class="container flex flex-col justify-center" style="flex:1; gap:26px;">
+    <a href="#about" class="mobile-link font-display" style="font-size:38px;">Profile</a>
+    <a href="#stack" class="mobile-link font-display" style="font-size:38px;">Stack</a>
+    <a href="#projects" class="mobile-link font-display" style="font-size:38px;">Projects</a>
+    <a href="#timeline" class="mobile-link font-display" style="font-size:38px;">Timeline</a>
+    <a href="#contact" class="mobile-link font-display" style="font-size:38px;">Contact</a>
+  </div>
+</div>
+
+<main id="top">
+
+  <!-- ============ HERO ============ -->
+  <section class="container" style="padding-top:64px; padding-bottom:56px;">
+    <div class="grid md:grid-cols-12 gap-10 items-start">
+
+      <div class="md:col-span-7 reveal">
+        <p class="eyebrow mb-5">Portfolio — Rev. 2026.07 — Sheet 1 of 1</p>
+        <h1 class="font-display" style="font-size: clamp(46px, 7vw, 92px); line-height:0.98; font-weight:600; letter-spacing:-0.01em;">
+          Ritik<br>Verma.
+        </h1>
+
+        <p class="font-mono" style="font-size:15px; color:var(--ink-soft); margin-top:22px; min-height:24px;">
+          <span id="roleTyped"></span><span class="font-mono" style="color:var(--signal);">_</span>
+        </p>
+
+        <p style="max-width: 480px; margin-top:22px; color:var(--ink-soft); font-size:16.5px; line-height:1.7;">
+          Placeholder bio — Ritik designs and builds software with an eye for
+          detail, from backend systems to the interfaces people actually touch.
+          Replace this paragraph with your own two or three sentence introduction.
+        </p>
+
+        <div class="flex flex-wrap items-center" style="gap:16px; margin-top:34px;">
+          <a href="#projects" class="btn-primary">View the work →</a>
+          <a href="#contact" class="btn-ghost">Say hello</a>
+        </div>
+      </div>
+
+      <div class="md:col-span-5 reveal" style="transition-delay:.12s;">
+        <div class="spec-frame" style="padding:18px;">
+          <div class="tick-br"></div><div class="tick-bl"></div>
+          <div class="flex items-center justify-between font-mono" style="font-size:11px; color:var(--ink-soft); letter-spacing:.06em;">
+            <span>N 00.000° / E 00.000°</span>
+            <span class="flex items-center gap-2"><span class="status-dot"></span>OPEN TO WORK</span>
+          </div>
+
+          <div style="margin-top:14px; aspect-ratio:4/5; border:1px solid var(--ink); background:
+              repeating-linear-gradient(135deg, var(--paper) 0px, var(--paper) 10px, var(--paper-line) 10px, var(--paper-line) 11px);
+              display:flex; align-items:center; justify-content:center;">
+            <span class="font-mono" style="font-size:12px; color:var(--ink-soft); background:var(--paper); padding:6px 12px; border:1px solid var(--paper-line);">PHOTO PLACEHOLDER</span>
+          </div>
+
+          <div class="flex items-center justify-between font-mono" style="font-size:11px; color:var(--ink-soft); letter-spacing:.06em; margin-top:14px;">
+            <span>SUBJECT: R. VERMA</span>
+            <span>TYPE: ENGINEER</span>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- ============ MARQUEE ============ -->
+  <div style="border-top:1px solid var(--paper-line); border-bottom:1px solid var(--paper-line); overflow:hidden; background:var(--paper-raise);">
+    <div class="marquee-track" id="marqueeTrack" style="padding:16px 0;">
+      <!-- populated by JS, duplicated for seamless loop -->
+    </div>
+  </div>
+
+  <!-- ============ ABOUT ============ -->
+  <section id="about" class="container" style="padding-top:100px; padding-bottom:100px;">
+    <div class="grid md:grid-cols-12 gap-10">
+      <div class="md:col-span-3 reveal">
+        <p class="eyebrow">01 — Profile</p>
+        <h2 class="font-display" style="font-size:36px; font-weight:600; margin-top:8px;">About</h2>
+      </div>
+
+      <div class="md:col-span-6 reveal" style="transition-delay:.08s;">
+        <p style="font-size:18px; line-height:1.8; color:var(--ink-soft);">
+          Placeholder paragraph. Write a short story about how you got into
+          engineering, what kind of problems you enjoy solving, and the
+          approach you bring to a team. Two to three sentences is plenty —
+          this space rewards precision over length.
+        </p>
+        <p style="font-size:18px; line-height:1.8; color:var(--ink-soft); margin-top:18px;">
+          Placeholder paragraph. Mention the kind of projects or industries
+          you gravitate toward, and what you're looking for next.
+        </p>
+      </div>
+
+      <div class="md:col-span-3 reveal" style="transition-delay:.16s;">
+        <div class="leader-row">
+          <span style="color:var(--ink-soft);">Location</span>
+          <span>[City, Country]</span>
+        </div>
+        <div class="leader-row">
+          <span style="color:var(--ink-soft);">Focus</span>
+          <span>Full-Stack Eng.</span>
+        </div>
+        <div class="leader-row">
+          <span style="color:var(--ink-soft);">Experience</span>
+          <span>[X] years</span>
+        </div>
+        <div class="leader-row">
+          <span style="color:var(--ink-soft);">Availability</span>
+          <span>Open</span>
+        </div>
+        <div class="leader-row" style="border-bottom:none;">
+          <span style="color:var(--ink-soft);">Resume</span>
+          <a href="#" class="cursor-dot-link">Download ↓</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ STACK ============ -->
+  <section id="stack" class="container" style="padding-bottom:100px;">
+    <div class="reveal" style="margin-bottom:40px;">
+      <p class="eyebrow">02 — Stack</p>
+      <h2 class="font-display" style="font-size:36px; font-weight:600; margin-top:8px;">Tools of the trade</h2>
+    </div>
+
+    <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-4">
+      <div class="skill-card reveal">
+        <p class="font-mono" style="font-size:12px; color:var(--signal); letter-spacing:.06em;">LANGUAGES</p>
+        <div class="flex flex-wrap gap-2" style="margin-top:14px;">
+          <span class="tag">JavaScript</span>
+          <span class="tag">TypeScript</span>
+          <span class="tag">Python</span>
+          <span class="tag">Java</span>
+        </div>
+      </div>
+      <div class="skill-card reveal" style="transition-delay:.06s;">
+        <p class="font-mono" style="font-size:12px; color:var(--signal); letter-spacing:.06em;">FRAMEWORKS</p>
+        <div class="flex flex-wrap gap-2" style="margin-top:14px;">
+          <span class="tag">React</span>
+          <span class="tag">Node.js</span>
+          <span class="tag">Express</span>
+          <span class="tag">Next.js</span>
+        </div>
+      </div>
+      <div class="skill-card reveal" style="transition-delay:.12s;">
+        <p class="font-mono" style="font-size:12px; color:var(--signal); letter-spacing:.06em;">DATA</p>
+        <div class="flex flex-wrap gap-2" style="margin-top:14px;">
+          <span class="tag">PostgreSQL</span>
+          <span class="tag">MongoDB</span>
+          <span class="tag">Redis</span>
+        </div>
+      </div>
+      <div class="skill-card reveal" style="transition-delay:.18s;">
+        <p class="font-mono" style="font-size:12px; color:var(--signal); letter-spacing:.06em;">TOOLING</p>
+        <div class="flex flex-wrap gap-2" style="margin-top:14px;">
+          <span class="tag">Git</span>
+          <span class="tag">Docker</span>
+          <span class="tag">AWS</span>
+          <span class="tag">Figma</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ PROJECTS ============ -->
+  <section id="projects" class="container" style="padding-bottom:100px;">
+    <div class="reveal" style="margin-bottom:8px;">
+      <p class="eyebrow">03 — Projects</p>
+      <h2 class="font-display" style="font-size:36px; font-weight:600; margin-top:8px;">Selected work</h2>
+    </div>
+
+    <div style="margin-top:24px;">
+      <a href="#" class="project-row reveal">
+        <span class="font-mono" style="color:var(--ink-soft);">01</span>
+        <span>
+          <span class="proj-title font-display" style="font-size:26px; font-weight:600; display:block;">Project Alpha</span>
+          <span style="color:var(--ink-soft); font-size:14.5px;">Placeholder description — a short line about the problem this project solved.</span>
+          <span class="flex flex-wrap gap-2" style="margin-top:10px;">
+            <span class="tag">React</span><span class="tag">Node.js</span>
+          </span>
+        </span>
+        <span class="proj-arrow font-mono" style="font-size:22px;">↗</span>
+      </a>
+
+      <a href="#" class="project-row reveal" style="transition-delay:.06s;">
+        <span class="font-mono" style="color:var(--ink-soft);">02</span>
+        <span>
+          <span class="proj-title font-display" style="font-size:26px; font-weight:600; display:block;">Project Beta</span>
+          <span style="color:var(--ink-soft); font-size:14.5px;">Placeholder description — a short line about the problem this project solved.</span>
+          <span class="flex flex-wrap gap-2" style="margin-top:10px;">
+            <span class="tag">Python</span><span class="tag">PostgreSQL</span>
+          </span>
+        </span>
+        <span class="proj-arrow font-mono" style="font-size:22px;">↗</span>
+      </a>
+
+      <a href="#" class="project-row reveal" style="transition-delay:.12s;">
+        <span class="font-mono" style="color:var(--ink-soft);">03</span>
+        <span>
+          <span class="proj-title font-display" style="font-size:26px; font-weight:600; display:block;">Project Gamma</span>
+          <span style="color:var(--ink-soft); font-size:14.5px;">Placeholder description — a short line about the problem this project solved.</span>
+          <span class="flex flex-wrap gap-2" style="margin-top:10px;">
+            <span class="tag">TypeScript</span><span class="tag">AWS</span>
+          </span>
+        </span>
+        <span class="proj-arrow font-mono" style="font-size:22px;">↗</span>
+      </a>
+    </div>
+  </section>
+
+  <!-- ============ TIMELINE ============ -->
+  <section id="timeline" class="container" style="padding-bottom:100px;">
+    <div class="grid md:grid-cols-12 gap-10">
+      <div class="md:col-span-3 reveal">
+        <p class="eyebrow">04 — Timeline</p>
+        <h2 class="font-display" style="font-size:36px; font-weight:600; margin-top:8px;">Path so far</h2>
+      </div>
+
+      <div class="md:col-span-8 md:col-start-5">
+        <div class="timeline-item reveal">
+          <p class="font-mono" style="font-size:12.5px; color:var(--signal);">[YEAR] — PRESENT</p>
+          <h3 class="font-display" style="font-size:22px; font-weight:600; margin-top:6px;">Software Engineer, [Company Name]</h3>
+          <p style="color:var(--ink-soft); margin-top:8px; line-height:1.7;">Placeholder description of role, responsibilities, and impact.</p>
+        </div>
+        <div class="timeline-item reveal" style="transition-delay:.06s;">
+          <p class="font-mono" style="font-size:12.5px; color:var(--signal);">[YEAR] — [YEAR]</p>
+          <h3 class="font-display" style="font-size:22px; font-weight:600; margin-top:6px;">Software Engineer, [Company Name]</h3>
+          <p style="color:var(--ink-soft); margin-top:8px; line-height:1.7;">Placeholder description of role, responsibilities, and impact.</p>
+        </div>
+        <div class="timeline-item reveal" style="transition-delay:.12s;">
+          <p class="font-mono" style="font-size:12.5px; color:var(--signal);">[YEAR]</p>
+          <h3 class="font-display" style="font-size:22px; font-weight:600; margin-top:6px;">[Degree], [University Name]</h3>
+          <p style="color:var(--ink-soft); margin-top:8px; line-height:1.7;">Placeholder description of coursework, focus, or achievements.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ CONTACT ============ -->
+  <section id="contact" class="container" style="padding-bottom:110px;">
+    <div class="reveal" style="margin-bottom:44px;">
+      <p class="eyebrow">05 — Contact</p>
+      <h2 class="font-display" style="font-size:clamp(34px,5vw,54px); font-weight:600; margin-top:8px; max-width:640px; line-height:1.08;">
+        Let's build something worth shipping.
+      </h2>
+    </div>
+
+    <div class="grid md:grid-cols-12 gap-10">
+      <div class="md:col-span-5 reveal">
+        <p style="color:var(--ink-soft); font-size:16px; line-height:1.7;">
+          Have a project, a role, or just a good problem to talk through?
+          The form sends straight to me, or reach out directly below.
+        </p>
+
+        <a href="mailto:hello@ritikverma.dev" class="font-display cursor-dot-link" style="font-size:24px; display:inline-block; margin-top:26px;">
+          hello@ritikverma.dev
+        </a>
+
+        <div class="flex flex-wrap font-mono" style="gap:22px; margin-top:34px; font-size:13px; letter-spacing:.05em; text-transform:uppercase;">
+          <a href="#" class="cursor-dot-link">GitHub</a>
+          <a href="#" class="cursor-dot-link">LinkedIn</a>
+          <a href="#" class="cursor-dot-link">X / Twitter</a>
+        </div>
+      </div>
+
+      <form class="md:col-span-6 md:col-start-7 reveal" style="transition-delay:.08s;" onsubmit="event.preventDefault(); document.getElementById('formNote').style.display='block'; this.reset();">
+        <div style="margin-bottom:26px;">
+          <input type="text" class="field" placeholder="Your name" required>
+        </div>
+        <div style="margin-bottom:26px;">
+          <input type="email" class="field" placeholder="Your email" required>
+        </div>
+        <div style="margin-bottom:26px;">
+          <textarea class="field" rows="4" placeholder="What are you building?" required></textarea>
+        </div>
+        <button type="submit" class="btn-primary" style="width:100%; justify-content:center;">Send message →</button>
+        <p id="formNote" class="font-mono" style="display:none; font-size:12.5px; color:var(--pine); margin-top:14px;">
+          This is a placeholder form — connect it to a form service or backend to receive real messages.
+        </p>
+      </form>
+    </div>
+  </section>
+
+</main>
+
+<!-- ============ FOOTER ============ -->
+<footer style="border-top:1px solid var(--paper-line);">
+  <div class="container flex flex-col sm:flex-row items-center justify-between font-mono" style="padding:26px 24px; font-size:12px; color:var(--ink-soft); letter-spacing:.04em; gap:10px;">
+    <span>© <span id="year"></span> RITIK VERMA — ALL RIGHTS RESERVED</span>
+    <span>BUILT WITH HTML / CSS / JS — REV. 2026.07</span>
+  </div>
+</footer>
+
+<button id="backToTop" aria-label="Back to top">↑</button>
+
+<script>
+  // Current year
+  document.getElementById('year').textContent = new Date().getFullYear();
+
+  // Mobile menu
+  const menuBtn = document.getElementById('menuBtn');
+  const closeMenuBtn = document.getElementById('closeMenuBtn');
+  const mobileMenu = document.getElementById('mobileMenu');
+
+  function openMenu(){
+    mobileMenu.classList.add('open');
+    menuBtn.setAttribute('aria-expanded','true');
+    document.body.style.overflow = 'hidden';
+  }
+  function closeMenu(){
+    mobileMenu.classList.remove('open');
+    menuBtn.setAttribute('aria-expanded','false');
+    document.body.style.overflow = '';
+  }
+  menuBtn.addEventListener('click', openMenu);
+  closeMenuBtn.addEventListener('click', closeMenu);
+  document.querySelectorAll('.mobile-link').forEach(link => {
+    link.addEventListener('click', closeMenu);
+  });
+
+  // Role typing rotator
+  const roles = ["Full-Stack Engineer", "Systems Thinker", "Problem Solver", "Detail-Obsessed Builder"];
+  const roleEl = document.getElementById('roleTyped');
+  let roleIndex = 0, charIndex = 0, deleting = false;
+  const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  function typeLoop(){
+    const current = roles[roleIndex];
+    if(!deleting){
+      charIndex++;
+      roleEl.textContent = current.slice(0, charIndex);
+      if(charIndex === current.length){
+        deleting = true;
+        setTimeout(typeLoop, 1400);
+        return;
+      }
+    } else {
+      charIndex--;
+      roleEl.textContent = current.slice(0, charIndex);
+      if(charIndex === 0){
+        deleting = false;
+        roleIndex = (roleIndex + 1) % roles.length;
+      }
+    }
+    setTimeout(typeLoop, deleting ? 35 : 65);
+  }
+
+  if(reduceMotion){
+    roleEl.textContent = roles[0];
+  } else {
+    typeLoop();
+  }
+
+  // Marquee content
+  const skillsList = ["JavaScript","TypeScript","React","Node.js","Python","PostgreSQL","Docker","AWS","Next.js","MongoDB"];
+  const track = document.getElementById('marqueeTrack');
+  const buildSet = () => skillsList.map(s => `<span class="marquee-item"><span>◆</span>${s}</span>`).join('');
+  track.innerHTML = buildSet() + buildSet();
+
+  // Scroll reveal
+  const revealEls = document.querySelectorAll('.reveal');
+  if('IntersectionObserver' in window && !reduceMotion){
+    const io = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if(entry.isIntersecting){
+          entry.target.classList.add('in');
+          io.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.15 });
+    revealEls.forEach(el => io.observe(el));
+  } else {
+    revealEls.forEach(el => el.classList.add('in'));
+  }
+
+  // Scroll spy + header state + back to top
+  const navLinks = document.querySelectorAll('.nav-link');
+  const sections = ['about','stack','projects','timeline','contact'].map(id => document.getElementById(id));
+  const backToTop = document.getElementById('backToTop');
+
+  function onScroll(){
+    let currentId = '';
+    const scrollPos = window.scrollY + 120;
+    sections.forEach(sec => {
+      if(sec && sec.offsetTop <= scrollPos){
+        currentId = sec.id;
+      }
+    });
+    navLinks.forEach(link => {
+      link.classList.toggle('active', link.getAttribute('href') === '#' + currentId);
+    });
+    backToTop.classList.toggle('show', window.scrollY > 600);
+  }
+  document.addEventListener('scroll', onScroll, { passive: true });
+  onScroll();
+
+  backToTop.addEventListener('click', () => {
+    window.scrollTo({ top: 0, behavior: reduceMotion ? 'auto' : 'smooth' });
+  });
+</script>
+
+</body>
 </html>
